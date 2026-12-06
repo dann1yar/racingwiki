@@ -19,28 +19,19 @@ type Circuit struct {
 }
 
 func (c *Client) Circuits(ctx context.Context) ([]Circuit, error) {
-	var all []Circuit
-	offset := 0
-	for {
+	return paginate(func(q url.Values) ([]Circuit, int, error) {
 		var resp struct {
 			MRData struct {
 				Total        string `json:"total"`
 				CircuitTable struct {
-					Circuits []Circuit `json:"Circtuits"`
+					Circuits []Circuit `json:"Circuits"`
 				} `json:"CircuitTable"`
 			} `json:"MRData"`
 		}
-		q := url.Values{"limit": {"100"}, "offset": {strconv.Itoa(offset)}}
-		if err := c.get(ctx, "/circiuts/", q, &resp); err != nil {
-			return nil, err
+		if err := c.get(ctx, "/circuits/", q, &resp); err != nil {
+			return nil, 0, err
 		}
-
-		page := resp.MRData.CircuitTable.Circuits
-		all = append(all, page...)
 		total, _ := strconv.Atoi(resp.MRData.Total)
-		offset += len(page)
-		if len(page) == 0 || offset >= total {
-			return all, nil
-		}
-	}
+		return resp.MRData.CircuitTable.Circuits, total, nil
+	})
 }

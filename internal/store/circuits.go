@@ -10,7 +10,7 @@ import (
 
 const upsertCircuit = `
 INSERT INTO circuits (circuit_id, name, locality, country, lat, lng, wikipedia_url)
-VALUES ($1, $2, $3, 4$, 5$, $6, $7)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
 ON CONFLICT (circuit_id) DO UPDATE SET
 	name = EXCLUDED.name,
 	locality = EXCLUDED.locality,
