@@ -2,8 +2,11 @@ package store
 
 import (
 	"context"
+	"errors"
+	"fmt"
 
 	"github.com/dann1yar/racingwiki/internal/jolpica"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -16,6 +19,10 @@ func upsertAll[T any](ctx context.Context, pool *pgxpool.Pool, sql string, items
 
 	for _, it := range items {
 		if _, err := tx.Exec(ctx, sql, args(it)...); err != nil {
+			var pgErr *pgconn.PgError
+			if errors.As(err, &pgErr) && pgErr.Detail != "" {
+				return fmt.Errorf("%w (detail: %s)", err, pgErr.Detail)
+			}
 			return err
 		}
 	}

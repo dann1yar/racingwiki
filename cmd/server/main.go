@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/dann1yar/racingwiki/internal/handler"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -40,6 +41,59 @@ func main() {
 
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID, middleware.RealIP, middleware.Logger, middleware.Recoverer)
+	seasonHandler := &handler.SeasonHandler{
+		DB: pool,
+	}
+
+	r.Get("/api/seasons", seasonHandler.GetSeasons)
+	raceHandler := &handler.RaceHandler{
+		DB: pool,
+	}
+
+	r.Get("/api/seasons/{year}/races", raceHandler.GetRacesBySeason)
+
+	raceDetailsHandler := &handler.RaceDetailsHandler{
+		DB: pool,
+	}
+
+	r.Get("/api/seasons/{year}/races/{round}", raceDetailsHandler.GetRaceByRound)
+	r.Get("/api/seasons/{year}/races/{round}/summary", raceHandler.GetRaceSummary)
+	raceResultsHandler := &handler.RaceResultsHandler{
+		DB: pool,
+	}
+
+	r.Get("/api/seasons/{year}/races/{round}/results", raceResultsHandler.GetRaceResults)
+	driverStandingsHandler := &handler.DriverStandingsHandler{
+		DB: pool,
+	}
+	r.Get("/api/seasons/{year}/standings/drivers/{round}", driverStandingsHandler.GetDriverStandings)
+
+	constructorStandingsHandler := &handler.ConstructorStandingsHandler{
+		DB: pool,
+	}
+	r.Get("/api/seasons/{year}/standings/constructors/{round}", constructorStandingsHandler.GetConstructorStandings)
+
+	circuitsHandler := &handler.CircuitsHandler{
+		DB: pool,
+	}
+	r.Get("/api/circuits", circuitsHandler.GetCircuits)
+	r.Get("/api/circuits/{circuitID}", circuitsHandler.GetCircuitByID)
+	r.Get("/api/circuits/{circuitID}/stats", circuitsHandler.GetCircuitStats)
+
+	driversHandler := &handler.DriversHandler{
+		DB: pool,
+	}
+	r.Get("/api/drivers", driversHandler.GetDrivers)
+	r.Get("/api/drivers/{driverID}", driversHandler.GetDriverByID)
+	r.Get("/api/drivers/{driverID}/career", driversHandler.GetDriverCareer)
+	r.Get("/api/drivers/{driverID}/results", driversHandler.GetDriverResults)
+
+	constructorsHandler := &handler.ConstructorsHandler{
+		DB: pool,
+	}
+	r.Get("/api/constructors", constructorsHandler.GetConstructors)
+	r.Get("/api/constructors/{constructorID}", constructorsHandler.GetConstructorByID)
+	r.Get("/api/constructors/{constructorID}/drivers", constructorsHandler.GetConstructorDrivers)
 
 	r.Get("/healthz", func(w http.ResponseWriter, req *http.Request) {
 		pingCtx, cancel := context.WithTimeout(req.Context(), 2*time.Second)

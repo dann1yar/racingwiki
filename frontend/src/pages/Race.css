@@ -1,0 +1,25 @@
+.race {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.race-back {
+    color: inherit;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.race table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.race th,
+.race td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #333;
+}

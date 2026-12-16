@@ -10,7 +10,7 @@ up:
 run:
 	$(ENV); go run ./cmd/server
 import:
-	$(ENV); go run ./cmd/importer
+	$(ENV); go run ./cmd/importer $(ARGS)
 migrate:
 	$(ENV); goose -dir db/migrations up
 psql:
