@@ -10,6 +10,7 @@ import Circuits from './pages/Circuits'
 import Header from './components/Header'
 import Season from './pages/Season'
 import Race from './pages/Race'
+import Driver from './pages/Driver'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/circuits" element={<Circuits />} />
         <Route path="/seasons/:year" element={<Season />} />
         <Route path="/seasons/:year/races/:round" element={<Race />} />
+        <Route path="/drivers/:driverId" element={<Driver />} />
       </Routes>
     </BrowserRouter>
   )

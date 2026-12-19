@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Season.css";
 
 type Driver = {
@@ -46,7 +47,9 @@ export default function Drivers() {
         {filtered.slice(0, 50).map((d) => (
           <li key={d.driver_id} className="race-row">
             <span />
-            <span>{d.given_name} {d.family_name}</span>
+            <Link to={`/drivers/${d.driver_id}`} className="race-back">
+              {d.given_name} {d.family_name}
+            </Link>
             <span>{d.nationality}</span>
           </li>
         ))}
