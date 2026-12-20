@@ -23,3 +23,22 @@
     padding: 10px 8px;
     border-bottom: 1px solid #333;
 }
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.tabs button {
+    padding: 8px 14px;
+    color: inherit;
+    background: none;
+    border: 1px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    border-color: #e10600;
+}
