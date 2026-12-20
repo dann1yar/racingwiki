@@ -152,11 +152,7 @@ func GetCircuitStats(
             c.circuit_id,
             c.name,
             c.country,
-            COUNT(DISTINCT r.round) FILTER (WHERE r.season = (
-                SELECT MAX(season)
-                FROM races
-                WHERE circuit_id = c.circuit_id
-            )),
+            COUNT(DISTINCT r.season * 1000 + r.round),
             MIN(r.season),
             MAX(r.season),
             (
