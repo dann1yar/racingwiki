@@ -1,0 +1,22 @@
+.home-latest {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.home-latest a {
+    color: inherit;
+}
+
+.home-standings {
+    padding: 0;
+    list-style: none;
+}
+
+.home-standings li {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
