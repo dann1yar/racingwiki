@@ -57,7 +57,7 @@ INSERT INTO drivers (driver_id, permanent_number, code, given_name, family_name,
 VALUES ($1, NULLIF($2::text, '')::int, NULLIF($3::TEXT, ''), $4, $5, NULLIF($6::TEXT, '')::date, $7, $8)
 ON CONFLICT (driver_id) DO UPDATE SET
 	permanent_number = EXCLUDED.permanent_number,
-	code = EXCLUDED.given_name,
+	code = EXCLUDED.code,
 	family_name = EXCLUDED.family_name,
 	date_of_birth = EXCLUDED.date_of_birth,
 	nationality = EXCLUDED.nationality,
